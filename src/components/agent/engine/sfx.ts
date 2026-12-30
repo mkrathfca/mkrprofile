@@ -21,7 +21,7 @@ export class Sfx {
 
   unlock() {
     if (this.ctx) {
-      void this.ctx.resume().catch(() => {});
+      if (this.ctx.state === "suspended") void this.ctx.resume().catch(() => {});
       return;
     }
     try {
@@ -35,6 +35,19 @@ export class Sfx {
     } catch {
       this.ctx = null;
       this.out = null;
+    }
+  }
+
+  /** Release the AudioContext so no idle audio session survives the build. */
+  close() {
+    const ctx = this.ctx;
+    this.ctx = null;
+    this.out = null;
+    if (!ctx) return;
+    try {
+      void ctx.close().catch(() => {});
+    } catch {
+      /* already closed */
     }
   }
 

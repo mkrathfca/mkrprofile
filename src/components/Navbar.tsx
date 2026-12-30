@@ -17,17 +17,26 @@ const NAV_IDS = NAV_SECTIONS.map((section) => section.id);
 const SOCIALS = getSocialLinks();
 
 /**
- * Top navigation that scrolls away with the page (static positioning) and
- * mirrors the reference's minimal top bar: transparent over the hero, with a
- * blurred background only while the mobile menu is open. On small screens the
- * links move into an animated full-height menu.
+ * Top navigation that stays pinned to the top of the viewport while scrolling,
+ * mirroring the reference's minimal top bar: transparent over the hero, gaining
+ * a blurred background once the page scrolls or the mobile menu is open. On
+ * small screens the links move into an animated full-height menu.
  */
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const active = useActiveSection(NAV_IDS);
   const reduce = useReducedMotion();
+
+  // Give the pinned bar a readable backdrop once content scrolls beneath it.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Mobile menu: lock page scroll, close on Escape / resize, move focus in.
   useEffect(() => {
@@ -77,7 +86,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className={cn("site-header", open && "is-open")}>
+      <header className={cn("site-header", open && "is-open", scrolled && "is-scrolled")}>
         <div className="nav">
           <ScrollLink
             className="brand"

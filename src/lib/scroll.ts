@@ -27,7 +27,10 @@ export function scrollToHash(hash: string): boolean {
   const el = document.getElementById(id);
   if (!el) return false;
 
-  const top = el.getBoundingClientRect().top + window.scrollY;
+  // Account for the fixed V2 navigation bar so target headings stay visible.
+  const header = document.querySelector<HTMLElement>(".site-header");
+  const headerOffset = header ? header.getBoundingClientRect().height : 0;
+  const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
   window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? "auto" : "smooth" });
   window.history.replaceState(null, "", `#${id}`);
   return true;

@@ -116,10 +116,12 @@ export class AgentEngine {
   private idleMode: IdleMode = "orbit";
   private pickPromise: Promise<void> | null = null;
   private finaleRan = false;
+  private finaleActive = false;
   private status: BuildStatus = "Ready";
 
   private lastPointerMove = -9999;
   private cursorHideTimer = 0;
+  private sfxCloseTimer = 0;
   private disposers: Array<() => void> = [];
   private state: HudState;
 
@@ -214,6 +216,8 @@ export class AgentEngine {
     for (const off of this.disposers) off();
     this.disposers = [];
     window.clearTimeout(this.cursorHideTimer);
+    window.clearTimeout(this.sfxCloseTimer);
+    this.sfxCloseTimer = 0;
 
     // Restore any text that was mid-typing when the engine was replaced.
     for (const [el, html] of this.typing) {
@@ -225,6 +229,7 @@ export class AgentEngine {
     this.swarm.reset();
     this.swarm.dispose();
     this.sfx.on = false;
+    this.sfx.close();
     this.opts.stage.classList.remove("ring");
     for (const a of this.agents) a.dispose();
     this.agents = [];
@@ -436,7 +441,8 @@ export class AgentEngine {
   toggleSound() {
     this.soundOn = !this.soundOn;
     this.sfx.on = this.soundOn;
-    if (this.soundOn) this.sfx.unlock();
+    // Never create an AudioContext while the page is idle or finished.
+    if (this.soundOn && this.started && !this.paused && !this.finished) this.sfx.unlock();
     this.update({ soundOn: this.soundOn });
   }
 
@@ -530,8 +536,27 @@ export class AgentEngine {
     if (this.started || this.destroyed) return;
     const target = e.target as Element | null;
     if (target?.closest("[data-hud], [data-no-start]")) return;
+    // On fine-pointer devices the boot screen asks for Space (or the HUD Play
+    // button). Ignore stray content clicks so the idle landing page stays
+    // silent; coarse/touch devices keep tap-anywhere to start.
+    if (window.matchMedia("(pointer: fine)").matches) return;
     void this.start();
   };
+
+  /** Close the WebAudio session shortly after a build/finale fully settles. */
+  private scheduleSfxClose() {
+    window.clearTimeout(this.sfxCloseTimer);
+    this.sfxCloseTimer = window.setTimeout(() => {
+      this.sfxCloseTimer = 0;
+      if (this.destroyed) return;
+      // Let the finale finish its words and chord before releasing the context.
+      if (this.finaleActive) {
+        this.scheduleSfxClose();
+        return;
+      }
+      this.sfx.close();
+    }, 1600);
+  }
 
   private cursorAllowed() {
     return (
@@ -748,6 +773,7 @@ export class AgentEngine {
     this.touring = false;
     this.finished = true;
     this.update({ status: "Done", finished: true });
+    this.scheduleSfxClose();
     this.refreshCursorPermission();
   }
 
@@ -813,6 +839,7 @@ export class AgentEngine {
       if (!this.autoOn && !this.finished && this.blocks.every((x) => x.fin)) {
         this.finished = true;
         this.update({ status: "Done", finished: true });
+        this.scheduleSfxClose();
         this.refreshCursorPermission();
       }
     })();
@@ -1027,13 +1054,16 @@ export class AgentEngine {
   private async finale() {
     if (this.finaleRan || this.destroyed) return;
     this.finaleRan = true;
+    this.finaleActive = true;
     await this.clock.wait(350);
     if (this.destroyed) return;
     this.root.classList.add("finale-on");
-    void this.swarm.play(this.opts.finale, () => {
+    await this.swarm.play(this.opts.finale, () => {
       if (this.destroyed) return;
       this.idleMode = "ring";
       this.opts.stage.classList.add("ring");
     });
+    this.finaleActive = false;
+    if (!this.destroyed) this.scheduleSfxClose();
   }
 }

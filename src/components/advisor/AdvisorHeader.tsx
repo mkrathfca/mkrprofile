@@ -10,10 +10,9 @@ import { cn } from "@/lib/utils";
 const NAV_IDS = ADVISOR_NAV.map((item) => item.id);
 
 /**
- * V2 advisory brief header: editorial bar at the top of the document that
- * scrolls away with the page, with scroll-spy, a compact mobile menu, a
- * sibling link to the V2 interactive build and a cross-link to V1 (the 3D
- * desk-lamp portfolio).
+ * V2 advisory brief header: editorial bar pinned to the top of the viewport
+ * while scrolling, with scroll-spy, a compact mobile menu, a sibling link to
+ * the V2 interactive build and a cross-link to V1 (the 3D desk-lamp portfolio).
  */
 export function AdvisorHeader() {
   const [open, setOpen] = useState(false);
