@@ -23,7 +23,7 @@ export const profile: Profile = {
     before: "I design practical, scalable ",
     highlight: "AI and analytical architectures",
     after:
-      " across enterprise AI, industrial telemetry, computer vision and STEM education.",
+      " across enterprise AI, industrial telemetry, analytics and STEM education.",
   },
   availability: "Ph.D. · 20+ years in R&D",
 
@@ -66,7 +66,7 @@ export const profile: Profile = {
     {
       name: "Technology Demonstration Studio",
       description:
-        "Ten interactive demos spanning Industrial IoT telemetry, Generative AI, analytics, computer vision and STEM robotics.",
+        "Ten interactive demos spanning Industrial IoT telemetry, Generative AI, analytics and STEM robotics.",
       status: "10 demos",
       url: SOURCE_SITE,
     },
@@ -92,7 +92,7 @@ export const profile: Profile = {
     placeholder: false,
     paragraphs: [
       "I'm Manas Kumar Rath — an AI & Technology Advisor and Generative AI & Agentic AI Consultant associated full-time with Brandscapes Worldwide. My background runs across Computer Science, Electronics, Software Engineering and Industrial IoT, and I use it to design practical, scalable AI and analytical architectures.",
-      "Alongside that advisory work, I have spent more than 20 years in higher education, teaching, research mentoring and interdisciplinary technology education — spanning AI/ML, deep learning, computer vision, embedded systems and Intelligent Transportation Systems.",
+      "Alongside that advisory work, I have spent more than 20 years in higher education, teaching, research mentoring and interdisciplinary technology education — spanning AI/ML, deep learning, data science, embedded systems and electronics.",
       "Today my work brings those threads together: AI strategy roadmaps, agentic workflows, RAG and document intelligence, industrial telemetry, advanced analytics and hands-on STEM education — from feasibility PoCs to scalable architectures.",
     ],
     quote:

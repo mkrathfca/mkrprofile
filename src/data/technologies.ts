@@ -12,7 +12,7 @@ const LABELS: Record<string, string> = {
   "LLMs, Agentic & Local AI": "LLMs & Agentic AI",
   "Vector DBs & Document Intelligence": "Vector DBs & RAG",
   "Full-Stack, Cloud & Data Platforms": "Full-Stack & Cloud",
-  "Computer Vision, IIoT & STEM": "Vision, IIoT & STEM",
+  "AI/ML, IIoT & STEM": "AI/ML, IIoT & STEM",
 };
 
 export const technologies: TechGroup[] = stackGroups.map((group) => ({

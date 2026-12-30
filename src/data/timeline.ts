@@ -10,7 +10,7 @@ export const timeline: TimelineEntry[] = [
     year: "20+ yrs",
     title: "Higher education, research & mentoring",
     description:
-      "Teaching, research guidance, academic mentoring and interdisciplinary technology education across Computer Science, AI/ML, Electronics and Intelligent Transportation Systems.",
+      "Teaching, research guidance, academic mentoring and interdisciplinary technology education across Computer Science, AI/ML, Electronics and Embedded Systems.",
   },
   {
     year: "2026",
@@ -28,6 +28,6 @@ export const timeline: TimelineEntry[] = [
     year: "Now",
     title: "Technology Demonstration Studio",
     description:
-      "Ten interactive demos spanning Industrial IoT telemetry, Generative AI & agentic workflows, analytics, computer vision and STEM robotics.",
+      "Ten interactive demos spanning Industrial IoT telemetry, Generative AI & agentic workflows, analytics and STEM robotics.",
   },
 ];

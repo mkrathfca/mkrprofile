@@ -1032,6 +1032,98 @@ body.demo-modal-open {
   border-radius: 9999px;
 }
 
+/* ===================================================================== */
+/* SHOWCASE EXTENSIONS — header tagline, filters, knowledge, contact, a11y */
+/* ===================================================================== */
+
+.v1-root {
+  color-scheme: dark;
+}
+
+.v1-tagline {
+  letter-spacing: 0.22em;
+  color: rgba(156, 163, 175, 0.62);
+  transition: color 0.55s ease;
+}
+
+.v1-root.is-on .v1-tagline {
+  color: hsla(var(--hue), 55%, 76%, 0.72);
+}
+
+/* Native select / option styling on dark backgrounds */
+select.input-field {
+  background-color: rgba(11, 13, 16, 0.9);
+  max-width: 100%;
+}
+
+select.input-field option {
+  background-color: #0b0d10;
+  color: #f3f4f6;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  filter: invert(0.65);
+  cursor: pointer;
+}
+
+/* Visible keyboard focus across the V1 stage and demonstration modal */
+.v1-root :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid hsl(var(--hue), 88%, 64%);
+  outline-offset: 2px;
+}
+
+.demo-modal-backdrop :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+/* Keep the modal body as the only scrollable region inside the shell */
+.demo-modal-shell {
+  min-height: 0;
+}
+
+.demo-modal-shell > #demo-modal-body {
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Scrollable panels and new tab content */
+#research-tabpanel {
+  min-width: 0;
+}
+
+[data-knowledge-hub] .v1-research-scroll [data-knowledge-article] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 140px;
+}
+
+[data-contact-section] a.project-item:focus-visible {
+  border-color: hsl(var(--hue), 80%, 60%);
+}
+
+/* Embedded demo simulation controls should stay comfortably tappable */
+#demo-modal-body button,
+#demo-modal-body select {
+  touch-action: manipulation;
+}
+
+@media (max-width: 640px) {
+  .v1-tagline {
+    letter-spacing: 0.16em;
+  }
+
+  .demo-modal-shell {
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  #project-tech-filter,
+  #project-type-filter {
+    flex: 1 1 145px;
+    min-width: 0;
+  }
+}
+
 @media (max-width: 900px) {
   .light-beam-spill {
     top: 25%;
@@ -1044,8 +1136,17 @@ body.demo-modal-open {
 
 @media (prefers-reduced-motion: reduce) {
   .arch-flow-line,
+  .panel-animate,
   .cords-cue .shade-cord-string,
   .cords-cue .shade-cord-bead {
+    animation: none !important;
+  }
+  .v1-root .animate-pulse,
+  .v1-root .animate-spin,
+  .v1-root .animate-bounce,
+  .demo-modal-backdrop .animate-pulse,
+  .demo-modal-backdrop .animate-spin,
+  .demo-modal-backdrop .animate-bounce {
     animation: none !important;
   }
   .stage-card,

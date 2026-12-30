@@ -110,9 +110,9 @@ export default function AdvisorPage() {
       "Retrieval-Augmented Generation",
       "Industrial IoT",
       "SCADA Telemetry",
-      "Computer Vision",
-      "Intelligent Transportation Systems",
+      "Predictive Maintenance",
       "Advanced Analytics",
+      "Embedded Systems",
       "STEM Education",
     ],
   };

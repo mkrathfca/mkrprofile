@@ -54,7 +54,7 @@ export const visionPillars: Pillar[] = [
   {
     title: "Technology-Driven Innovation",
     description:
-      "Combining software engineering, AI, computer vision, and industrial intelligence to create scalable solutions for complex real-world problems.",
+      "Combining software engineering, AI, industrial intelligence and embedded systems to create scalable solutions for complex real-world problems.",
   },
   {
     title: "Knowledge & Technology Empowerment",
@@ -70,7 +70,7 @@ export const focusAreas = [
   "Generative & Agentic AI",
   "Industrial IoT & Telemetry",
   "RAG & Document Intelligence",
-  "Computer Vision & ITS",
+  "Robotics & Embedded Systems",
   "Advanced Analytics",
   "STEM & AI Education",
 ];
@@ -95,7 +95,7 @@ export const experience: ExperienceEntry[] = [
     org: "20+ Years of Academic & Research Experience",
     badge: "Academia",
     description:
-      "Teaching, research guidance, and interdisciplinary technology education spanning Computer Science, AI/ML, Deep Learning, Computer Vision, Electronics, Embedded Systems, and Intelligent Transportation Systems.",
+      "Teaching, research guidance, and interdisciplinary technology education spanning Computer Science, AI/ML, data science, electronics, embedded systems, and STEM education.",
   },
   {
     role: "Software Engineering & Systems Foundation",
@@ -112,7 +112,7 @@ export const advisoryCapabilities = [
   "RAG & Knowledge AI",
   "Advanced Analytics",
   "Industrial IoT & SCADA",
-  "Computer Vision R&D",
+  "Predictive Maintenance",
   "Feasibility & PoC Design",
   "Technical Mentoring",
 ];
@@ -240,13 +240,12 @@ export const stackGroups: StackGroup[] = [
     highlight: "Python",
   },
   {
-    label: "Computer Vision, IIoT & STEM",
+    label: "AI/ML, IIoT & STEM",
     items: [
       "PyTorch",
       "TensorFlow",
       "Hugging Face",
-      "DeepLabV3+",
-      "MiDaS",
+      "SentenceTransformers",
       "SCADA Telemetry",
       "Sensor Integration",
       "Scratch",
@@ -258,4 +257,4 @@ export const stackGroups: StackGroup[] = [
 ];
 
 export const stackSummary =
-  "Foundation models, agentic orchestration, computer vision, full-stack & cloud data platforms.";
+  "Foundation models, agentic orchestration, industrial IoT, full-stack & cloud data platforms.";

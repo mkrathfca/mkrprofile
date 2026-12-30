@@ -16,7 +16,7 @@ export const sectionCopy = {
   work: {
     heading: "Selected work",
     subReal:
-      "Six demonstrations picked from a ten-project studio spanning Industrial IoT telemetry, Generative AI & agentic workflows, analytics, computer vision and STEM robotics.",
+      "Six demonstrations picked from a ten-project studio spanning Industrial IoT telemetry, Generative AI & agentic workflows, analytics and STEM robotics.",
     subPlaceholder:
       "Real work will live here — the six cards below are clearly marked placeholders until projects are added.",
   },
@@ -28,7 +28,7 @@ export const sectionCopy = {
   stack: {
     heading: "What I build with",
     subReal:
-      "Foundation models, agentic orchestration, computer vision, full-stack and cloud data platforms — end-to-end from research to cloud.",
+      "Foundation models, agentic orchestration, industrial IoT, full-stack and cloud data platforms — end-to-end from research to cloud.",
     subSample: "A sample toolkit to show the layout — swap in your real tools to make it yours.",
     sampleNote: "Sample toolkit",
   },
