@@ -21,9 +21,6 @@ const DOMAIN_CHIPS = [
 export function AboutPanel({ onJump }: { onJump: (section: SectionKey) => void }) {
   return (
     <div id="panel-about" className="stage-panel panel-animate">
-      <div className="accent-label text-[10px] font-mono-tech uppercase tracking-[0.18em] mb-1">
-        Think. Architect. Build. Demonstrate.
-      </div>
       <h2 className="text-xl sm:text-[24px] font-semibold text-white tracking-tight leading-snug">
         Bridging Artificial Intelligence, Industrial Intelligence, Research &amp; Technology
         Innovation.

@@ -172,7 +172,10 @@ export function LampViewport({
       </div>
 
       {/* Hint Label Below Base */}
-      <p id="cord-hint" className="cord-hint text-[11px] font-normal tracking-wide text-center">
+      <p
+        id="cord-hint"
+        className="cord-hint text-[11.5px] sm:text-xs font-semibold tracking-wide text-center"
+      >
         {hint}
       </p>
 

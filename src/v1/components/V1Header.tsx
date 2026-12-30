@@ -40,9 +40,6 @@ export function V1Header() {
         </p>
         <span className="h-px w-4 sm:w-10 bg-white/10 shrink-0"></span>
       </div>
-      <p className="v1-tagline editorial-sub text-[8px] sm:text-[9.5px] uppercase font-medium text-center mt-1.5">
-        Think. Architect. Build. Demonstrate.
-      </p>
     </header>
   );
 }

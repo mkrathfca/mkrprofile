@@ -22,7 +22,7 @@ import type { PullCordHandle } from "./PullCord";
 
 const DEFAULT_HINT = "Pull any hanging cord to illuminate";
 const CUE_HINT = "Pull any hanging cord under the lampshade";
-const ON_HINT = "Pull any cord for a new random color";
+const ON_HINT = "Pull any cord to switch sections & change color";
 
 /**
  * Client-side state hub for the V1 desk-lamp portfolio. Owns the lamp power,
@@ -65,7 +65,7 @@ export function V1Experience() {
   /* Lamp / stage behaviours                                                */
   /* ---------------------------------------------------------------------- */
 
-  const activateSection = (sectionKey: SectionKey) => {
+  const activateSection = (sectionKey: SectionKey, sound = isOn) => {
     const isSwitchingSection = !isOn || activeSection !== sectionKey;
     if (isExpanded && isSwitchingSection) {
       setIsExpanded(false);
@@ -83,7 +83,10 @@ export function V1Experience() {
     setHue(HUES[nextIndex]);
 
     setHint(ON_HINT);
-    playSwitchClick(true);
+    // The switch click belongs to a physical cord pull (or a section change
+    // while already lit). Programmatic jump links and legend pills must stay
+    // silent while the lamp is idle/off.
+    if (sound) playSwitchClick(true);
   };
 
   const turnOffLamp = () => {
@@ -283,7 +286,7 @@ export function V1Experience() {
           hint={hint}
           cordHandlesRef={cordHandlesRef}
           shadeGroupRef={shadeGroupRef}
-          onActivateSection={activateSection}
+          onActivateSection={(section) => activateSection(section, true)}
           onLegendSelect={requestSection}
           onTurnOff={turnOffLamp}
           onProject={handleProject}

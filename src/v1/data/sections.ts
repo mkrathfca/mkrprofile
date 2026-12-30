@@ -39,7 +39,7 @@ export const SECTION_ORDER: SectionKey[] = [
 export const SECTION_CONFIG: Record<SectionKey, SectionConfig> = {
   about: {
     key: "about",
-    kicker: "About Manas Kumar Rath • Ph.D.",
+    kicker: "About Manas Kumar Rath",
     cordLength: 36,
     handleOffsetY: 6,
     localAnchor: [-0.46, -0.34, 0.14],

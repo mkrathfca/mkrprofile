@@ -105,7 +105,7 @@ export function StageCard({
         </div>
       </div>
 
-      {children}
+      <div className="stage-card-body">{children}</div>
     </section>
   );
 }
