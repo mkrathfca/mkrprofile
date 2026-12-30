@@ -2,41 +2,46 @@
 
 import type { SectionKey } from "../../data/sections";
 
-const PROFICIENCY_BARS = [
-  {
-    label: "Generative AI, LLMs & Agentic Workflows (Gemini, OpenAI, LangGraph, RAG)",
-    width: "96%",
-  },
-  {
-    label: "Deep Learning, Computer Vision & Document OCR (PyTorch, DeepLabV3+, MiDaS, FAISS)",
-    width: "94%",
-  },
-  {
-    label: "Full-Stack & Systems Engineering (Python, Django, React/Vite, Java, C++, REST APIs)",
-    width: "92%",
-  },
-  {
-    label: "Cloud, Enterprise Data Platforms & IIoT (Azure AI, Vertex AI, Fabric, Databricks)",
-    width: "90%",
-  },
-];
+interface CompetencyGroup {
+  title: string;
+  accent: string;
+  items: string[];
+}
 
-const TECH_MATRIX = [
+/**
+ * Structured competency groups. Deliberately no subjective proficiency
+ * percentages — technologies are grouped by domain.
+ */
+export const COMPETENCY_GROUPS: CompetencyGroup[] = [
   {
-    title: "LLMs, Agentic & Local AI",
-    body: "OpenAI, Google Gemini, Mistral, Azure AI Foundry, Google Vertex AI, LangChain, LangGraph, Tool Calling, Structured Outputs, OLLAMA, LM Studio",
+    title: "AI & Generative AI",
+    accent: "text-fuchsia-300",
+    items: ["LLMs", "RAG", "Agentic AI", "LangChain", "LangGraph", "AI API integration"],
   },
   {
-    title: "Vector DBs & Document Intelligence",
-    body: "FAISS, Qdrant, ChromaDB, Weaviate, Supabase, PgVector, Mistral OCR, LlamaParse, SentenceTransformers",
+    title: "Data Science & Machine Learning",
+    accent: "text-sky-300",
+    items: ["PyTorch", "TensorFlow", "Hugging Face", "SentenceTransformers", "Model experimentation"],
   },
   {
-    title: "Full-Stack, Cloud & Data Platforms",
-    body: "ReactJS, React with Vite, Python, Django, Streamlit, Java, C++, SQLite, Cloudflare D1, Microsoft Azure, GCP, Docker, Microsoft Fabric, Databricks, Snowflake, Amazon Redshift",
+    title: "Industrial IoT",
+    accent: "text-emerald-300",
+    items: ["Telemetry", "SCADA concepts", "Sensor integration", "Equipment monitoring", "Operational dashboards"],
   },
   {
-    title: "Computer Vision, IIoT & STEM",
-    body: "PyTorch, TensorFlow, Hugging Face, DeepLabV3+, MiDaS, SCADA Telemetry, Sensor Integration, Scratch, PictoBlox, Robotics",
+    title: "Software Development",
+    accent: "text-amber-300",
+    items: ["Python", "Django", "ReactJS", "Vite", "Java", "C++", "REST APIs"],
+  },
+  {
+    title: "Cloud & Data Platforms",
+    accent: "text-cyan-300",
+    items: ["Azure", "Vertex AI", "Docker", "Microsoft Fabric", "Databricks", "Snowflake", "Redshift"],
+  },
+  {
+    title: "Embedded Systems & Education",
+    accent: "text-teal-300",
+    items: ["ESP32", "IoT", "Electronics", "Robotics", "Computational Thinking", "STEM Education"],
   },
 ];
 
@@ -44,40 +49,61 @@ export function SkillsPanel({ onJump }: { onJump: (section: SectionKey) => void 
   return (
     <div id="panel-skills" className="stage-panel panel-animate">
       <h2 className="text-2xl sm:text-[26px] font-semibold text-white tracking-tight">
-        Tech Stack &amp; Ecosystem
+        Skills &amp; Technology Competencies
       </h2>
       <p className="text-xs text-gray-400 mt-1 mb-4">
-        Foundation models, agentic orchestration, computer vision, full-stack &amp; cloud data platforms
+        Structured competency groups across AI, data, industrial IoT, software, cloud platforms and
+        embedded systems education
       </p>
 
-      <div className="space-y-3.5">
-        {PROFICIENCY_BARS.map((bar) => (
-          <div key={bar.label}>
-            <div className="flex justify-between text-xs mb-1">
-              <span className="text-gray-200 font-medium">{bar.label}</span>
-              <span className="accent-label font-medium">Core</span>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" data-skills-groups>
+        {COMPETENCY_GROUPS.map((group) => (
+          <section
+            key={group.title}
+            className="rounded-xl bg-white/[0.025] border border-white/[0.06] p-3"
+            data-skill-group={group.title}
+          >
+            <h3 className={`text-[10px] uppercase tracking-[0.14em] font-semibold mb-2 ${group.accent}`}>
+              {group.title}
+            </h3>
+            <div className="flex flex-wrap gap-1.5">
+              {group.items.map((item) => (
+                <span
+                  key={item}
+                  className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.07] text-[10.5px] text-gray-200"
+                >
+                  {item}
+                </span>
+              ))}
             </div>
-            <div className="w-full h-1.5 rounded-full bg-white/[0.07] overflow-hidden">
-              <div className="accent-bar-fill h-full rounded-full" style={{ width: bar.width }}></div>
-            </div>
-          </div>
+          </section>
         ))}
       </div>
 
-      {/* Slow-Motion Expanded Details: Complete Technical Matrix */}
+      {/* Slow-Motion Expanded Details: how the groups are applied */}
       <div className="expanded-detail mt-4 pt-4 border-t border-white/[0.08] space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-          {TECH_MATRIX.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-xl bg-white/[0.025] border border-white/[0.06] p-3"
-            >
-              <div className="accent-label text-[10px] uppercase tracking-wider font-semibold mb-1.5">
-                {item.title}
-              </div>
-              <p className="text-[11px] text-gray-300 leading-relaxed">{item.body}</p>
+          <div className="rounded-xl bg-white/[0.025] border border-white/[0.06] p-3">
+            <div className="accent-label text-[10px] uppercase tracking-wider font-semibold mb-1.5">
+              How These Competencies Combine
             </div>
-          ))}
+            <p className="text-[11px] text-gray-300 leading-relaxed">
+              Advisory work brings these groups together: retrieval and agentic patterns for knowledge
+              applications, telemetry and condition-monitoring logic for industrial assets, analytics
+              for allocation and decision support, and embedded sensing for classroom and field
+              demonstrations.
+            </p>
+          </div>
+          <div className="rounded-xl bg-white/[0.025] border border-white/[0.06] p-3">
+            <div className="accent-label text-[10px] uppercase tracking-wider font-semibold mb-1.5">
+              Education &amp; Knowledge Sharing
+            </div>
+            <p className="text-[11px] text-gray-300 leading-relaxed">
+              Competencies are applied in teaching, mentoring and hands-on STEM activities — from
+              Scratch and PictoBlox computational thinking to Python, ESP32 and UNIHIKER based
+              electronics and robotics projects.
+            </p>
+          </div>
         </div>
       </div>
 

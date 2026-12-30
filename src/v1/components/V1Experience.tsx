@@ -13,7 +13,11 @@ import { AboutPanel } from "./panels/AboutPanel";
 import { AdvisoryPanel } from "./panels/AdvisoryPanel";
 import { ResearchPanel } from "./panels/ResearchPanel";
 import { SkillsPanel } from "./panels/SkillsPanel";
-import { SolutionsPanel, type CategoryFilterValue } from "./panels/SolutionsPanel";
+import {
+  SolutionsPanel,
+  type CategoryFilterValue,
+  type TypeFilterValue,
+} from "./panels/SolutionsPanel";
 import type { PullCordHandle } from "./PullCord";
 
 const DEFAULT_HINT = "Pull any hanging cord to illuminate";
@@ -37,6 +41,9 @@ export function V1Experience() {
   const [hint, setHint] = useState(DEFAULT_HINT);
   const [searchQuery, setSearchQuery] = useState("");
   const [category, setCategory] = useState<CategoryFilterValue>("ALL");
+  const [technology, setTechnology] = useState("ALL");
+  const [projectType, setProjectType] = useState<TypeFilterValue>("ALL");
+  const [featuredOnly, setFeaturedOnly] = useState(false);
 
   const [demoProject, setDemoProject] = useState<Project | null>(null);
   const [demoOpen, setDemoOpen] = useState(false);
@@ -199,6 +206,9 @@ export function V1Experience() {
   const handleResetFilters = () => {
     setSearchQuery("");
     setCategory("ALL");
+    setTechnology("ALL");
+    setProjectType("ALL");
+    setFeaturedOnly(false);
   };
 
   /* ---------------------------------------------------------------------- */
@@ -226,8 +236,14 @@ export function V1Experience() {
         key="solutions"
         searchQuery={searchQuery}
         category={category}
+        technology={technology}
+        projectType={projectType}
+        featuredOnly={featuredOnly}
         onSearchChange={setSearchQuery}
         onCategoryChange={setCategory}
+        onTechnologyChange={setTechnology}
+        onProjectTypeChange={setProjectType}
+        onFeaturedChange={setFeaturedOnly}
         onResetFilters={handleResetFilters}
         onOpenDemo={handleOpenDemo}
       />

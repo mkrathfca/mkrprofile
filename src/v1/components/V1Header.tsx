@@ -33,13 +33,16 @@ export function V1Header() {
       <h1 className="editorial-title text-3xl sm:text-4xl md:text-[2.75rem] font-medium leading-tight text-center">
         Manas Kumar Rath
       </h1>
-      <div className="flex items-center justify-center gap-3 mt-1.5">
-        <span className="h-px w-6 sm:w-12 bg-white/10 shrink-0"></span>
-        <p className="editorial-sub text-[9px] sm:text-[11px] uppercase font-medium text-center">
-          AI &amp; Technology Advisor • Generative AI &amp; Agentic AI Consultant
+      <div className="flex items-center justify-center gap-3 mt-1.5 max-w-full">
+        <span className="h-px w-4 sm:w-10 bg-white/10 shrink-0"></span>
+        <p className="editorial-sub text-[8.5px] sm:text-[10.5px] uppercase font-medium text-center leading-relaxed">
+          AI &amp; Technology Advisor • Generative AI, Agentic AI &amp; Industrial IoT
         </p>
-        <span className="h-px w-6 sm:w-12 bg-white/10 shrink-0"></span>
+        <span className="h-px w-4 sm:w-10 bg-white/10 shrink-0"></span>
       </div>
+      <p className="v1-tagline editorial-sub text-[8px] sm:text-[9.5px] uppercase font-medium text-center mt-1.5">
+        Think. Architect. Build. Demonstrate.
+      </p>
     </header>
   );
 }
