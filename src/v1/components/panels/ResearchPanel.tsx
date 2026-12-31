@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { researchInterests, researchStreams, stemDemos } from "@/data/expertise";
 import { SCHOLAR_PROFILE, YOUTUBE_CHANNELS, mediaItemLabel } from "@/data/media";
+import { ScholarProfileLink } from "@/components/ScholarProfileLink";
 import type { SectionKey } from "../../data/sections";
 import { APPROVED_PUBLICATIONS_NOTE, KNOWLEDGE_ARTICLES } from "../../data/knowledge";
 import { ContactSection } from "./ContactSection";
@@ -63,7 +64,10 @@ export function ResearchPanel({ onJump }: { onJump: (section: SectionKey) => voi
             <div className="v1-research-scroll custom-scroll">
               <div className="space-y-2.5">
                 {researchStreams.map((stream) => (
-                  <div key={stream.title} className="project-item rounded-xl p-3.5">
+                  <div
+                    key={stream.title}
+                    className={`project-item rounded-xl p-3.5${stream.url ? " v1-research-card" : ""}`}
+                  >
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="text-xs sm:text-sm font-semibold text-white">{stream.title}</h3>
                       <span className="accent-pill text-[10px] px-2 py-0.5 rounded-md shrink-0 font-medium">
@@ -81,16 +85,10 @@ export function ResearchPanel({ onJump }: { onJump: (section: SectionKey) => voi
                       </div>
                     ) : null}
                     {stream.url ? (
-                      <a
-                        className="v1-research-link"
-                        href={stream.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-scholar-link
-                      >
+                      <ScholarProfileLink className="v1-research-link" href={stream.url}>
                         {stream.linkLabel ?? "Open research profile"}
                         <span aria-hidden="true">↗</span>
-                      </a>
+                      </ScholarProfileLink>
                     ) : null}
                   </div>
                 ))}
@@ -218,7 +216,7 @@ export function ResearchPanel({ onJump }: { onJump: (section: SectionKey) => voi
         {activeTab === "publications" ? (
           <div className="v1-research-scroll custom-scroll" data-publications-tab>
             <div className="space-y-2.5">
-              <div className="project-item rounded-xl p-3.5">
+              <div className="project-item v1-research-card rounded-xl p-3.5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <h3 className="text-xs sm:text-sm font-semibold text-white">
@@ -235,15 +233,9 @@ export function ResearchPanel({ onJump }: { onJump: (section: SectionKey) => voi
                 <p className="text-[11px] text-gray-300/90 mt-2 leading-relaxed">
                   {APPROVED_PUBLICATIONS_NOTE}
                 </p>
-                <a
-                  className="v1-research-link"
-                  href={SCHOLAR_PROFILE.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-scholar-link
-                >
+                <ScholarProfileLink className="v1-research-link" href={SCHOLAR_PROFILE.url}>
                   View Google Scholar profile <span aria-hidden="true">↗</span>
-                </a>
+                </ScholarProfileLink>
               </div>
 
               <div className="rounded-xl bg-white/[0.025] border border-white/[0.06] p-3.5">
