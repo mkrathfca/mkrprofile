@@ -103,7 +103,7 @@ export const profile: Profile = {
   contact: {
     heading: "Let's build what's next.",
     sub: "Have an AI, analytics or industrial technology challenge in mind? Connect through the live site to talk advisory, solution architecture, feasibility PoCs or technical mentoring.",
-    note: "This page was assembled live by 18 cursors. Press R to watch it again, A for a slow glide.",
+    note: "Press R to watch it again, A for a slow glide.",
   },
   footerTagline: "Bridging AI research, industrial telemetry & enterprise innovation.",
 

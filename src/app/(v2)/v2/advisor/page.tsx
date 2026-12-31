@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, CircleCheck } from "lucide-react";
 import { AdvisorHeader } from "@/components/advisor/AdvisorHeader";
 import { StudioGallery } from "@/components/advisor/StudioGallery";
+import { ScholarProfileLink } from "@/components/ScholarProfileLink";
 import { SCHOLAR_PROFILE, YOUTUBE_CHANNELS, mediaItemLabel } from "@/data/media";
 import {
   ADVISOR_NAV,
@@ -389,7 +390,7 @@ export default function AdvisorPage() {
 
             <ol className="adv-research-grid">
               {researchStreams.map((stream, index) => (
-                <li key={stream.title}>
+                <li key={stream.title} className={stream.url ? "adv-research-card" : undefined}>
                   <div className="adv-research-top">
                     <span className="adv-research-num" aria-hidden="true">
                       {String(index + 1).padStart(2, "0")}
@@ -406,16 +407,10 @@ export default function AdvisorPage() {
                     </ul>
                   ) : null}
                   {stream.url ? (
-                    <a
-                      className="adv-research-link"
-                      href={stream.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-scholar-link
-                    >
+                    <ScholarProfileLink className="adv-research-link" href={stream.url}>
                       {stream.linkLabel ?? "Open research profile"}
                       <ArrowUpRight aria-hidden="true" />
-                    </a>
+                    </ScholarProfileLink>
                   ) : null}
                 </li>
               ))}
@@ -596,10 +591,6 @@ export default function AdvisorPage() {
                   <ArrowUpRight aria-hidden="true" />
                 </Link>
               </div>
-              <p className="adv-cta-note">
-                Direct email and social profiles are not published yet — {SOURCE_HOST} is the place
-                to connect.
-              </p>
             </div>
 
             <aside className="adv-cta-card" aria-label="Engagement focus">

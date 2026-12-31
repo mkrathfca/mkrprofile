@@ -423,11 +423,11 @@ export function AgentLayer() {
         <p>
           {coarse ? (
             <>
-              Tap and <b>{hud.agents}</b> agents will build this page
+              Tap anywhere and <b>{hud.agents}</b> agents will build this page
             </>
           ) : (
             <>
-              Press <kbd>Space</kbd> and {hud.agents} agents will build this page
+              Click anywhere or press <kbd>Space</kbd> and {hud.agents} agents will build this page
             </>
           )}
         </p>

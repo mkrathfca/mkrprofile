@@ -2,21 +2,19 @@ import Link from "next/link";
 import { ArrowUpRight, RotateCcw } from "lucide-react";
 import { profile } from "@/data/profile";
 import { sectionCopy } from "@/data/content";
-import { getContactLinks, hasDirectContact } from "@/lib/links";
+import { getContactLinks } from "@/lib/links";
 import { ContactIcon } from "./icons/ContactIcon";
 import { ReplayButton } from "./ui/ReplayButton";
 import { ScrollLink } from "./ui/ScrollLink";
 
 /**
  * Final CTA. Real contact links (email, website, socials) render as buttons;
- * anything left empty in profile.ts is skipped. When no direct channel exists
- * (no email / social profile) a small note says so instead of faking links.
+ * anything left empty in profile.ts is skipped.
  * The finale particle ring targets `.contact .cta .btn.pri`.
  */
 export function Contact() {
   const links = getContactLinks();
   const [primary, ...rest] = links;
-  const direct = hasDirectContact();
 
   return (
     <section className="sec contact" id="contact" aria-labelledby="contact-title">
@@ -57,12 +55,6 @@ export function Contact() {
             <ArrowUpRight aria-hidden="true" />
           </Link>
         </div>
-
-        {!direct ? (
-          <p className="ph-note contact-note" data-b="text">
-            {sectionCopy.contact.noDirectNote}
-          </p>
-        ) : null}
 
         <p className="foot" data-b="text">
           {profile.contact.note}

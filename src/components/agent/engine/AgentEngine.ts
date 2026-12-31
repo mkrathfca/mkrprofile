@@ -536,10 +536,8 @@ export class AgentEngine {
     if (this.started || this.destroyed) return;
     const target = e.target as Element | null;
     if (target?.closest("[data-hud], [data-no-start]")) return;
-    // On fine-pointer devices the boot screen asks for Space (or the HUD Play
-    // button). Ignore stray content clicks so the idle landing page stays
-    // silent; coarse/touch devices keep tap-anywhere to start.
-    if (window.matchMedia("(pointer: fine)").matches) return;
+    // Click/tap anywhere on the page starts the build (mouse, pen or touch),
+    // while HUD controls and explicitly opted-out elements keep their own actions.
     void this.start();
   };
 

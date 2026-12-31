@@ -744,6 +744,30 @@ body.demo-modal-open {
   text-decoration-color: #ffffff;
 }
 
+/* Whole-card click target for research profile cards (stretched link). */
+.v1-research-card {
+  position: relative;
+}
+
+.v1-research-card .v1-research-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 0.75rem;
+}
+
+.v1-research-card:hover .v1-research-link,
+.v1-research-card:focus-within .v1-research-link {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+
+.v1-research-card:focus-within {
+  outline: 2px solid hsla(var(--hue), 88%, 72%, 0.8);
+  outline-offset: 2px;
+}
+
 .v1-yt-block {
   margin-top: 1rem;
   padding-top: 0.9rem;

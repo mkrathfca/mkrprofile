@@ -1422,6 +1422,29 @@ html:has(.adv-root) ::selection {
   border-color: var(--adv-cream);
 }
 
+/* Whole-card click target for the Google Scholar research card (stretched link). */
+.adv-research-card {
+  position: relative;
+}
+
+.adv-research-card .adv-research-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.adv-research-card:hover .adv-research-link,
+.adv-research-card:focus-within .adv-research-link {
+  color: var(--adv-cream);
+  border-color: var(--adv-cream);
+}
+
+.adv-research-card:focus-within {
+  outline: 2px solid var(--adv-rust-light);
+  outline-offset: 4px;
+}
+
 .adv-research-lists {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1764,12 +1787,6 @@ html:has(.adv-root) ::selection {
   font-size: clamp(16px, 1.15vw, 17.5px);
   line-height: 1.62;
   color: rgba(246, 241, 231, 0.78);
-}
-
-.adv-cta-note {
-  font-size: 13px !important;
-  line-height: 1.55 !important;
-  color: rgba(246, 241, 231, 0.56) !important;
 }
 
 .adv-cta-card {

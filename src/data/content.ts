@@ -35,8 +35,6 @@ export const sectionCopy = {
   contact: {
     placeholderNote:
       "Contact links are not configured yet. Add your email and social URLs in src/data/profile.ts to show real buttons here.",
-    noDirectNote:
-      "Direct email and social profiles are not published yet — mkrath.com is the place to connect.",
     replayLabel: "Replay the build",
   },
   footer: {
